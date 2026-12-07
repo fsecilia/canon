@@ -196,22 +196,17 @@ set(_ipo_final_targets
     sample_module
     consumer
 )
-foreach(_target IN LISTS _ipo_final_targets)
-    if(_ipo_supported)
-        canon_test_require_target_property("${_target}" INTERPROCEDURAL_OPTIMIZATION_RELEASE TRUE)
-    else()
-        canon_test_require_target_property_unset(
-            "${_target}"
-            INTERPROCEDURAL_OPTIMIZATION_RELEASE
-        )
-    endif()
-endforeach()
-
-foreach(_target IN ITEMS sample_static sample_object warning_probe warning_probe_demoted)
-    canon_test_require_target_property_unset(
-        "${_target}"
-        INTERPROCEDURAL_OPTIMIZATION_RELEASE
-    )
+foreach(_config IN ITEMS RELEASE RELWITHDEBINFO)
+    foreach(_target IN LISTS _ipo_final_targets)
+        if(_ipo_supported)
+            canon_test_require_target_property("${_target}" "INTERPROCEDURAL_OPTIMIZATION_${_config}" TRUE)
+        else()
+            canon_test_require_target_property_unset("${_target}" "INTERPROCEDURAL_OPTIMIZATION_${_config}")
+        endif()
+    endforeach()
+    foreach(_target IN ITEMS sample_static sample_object warning_probe warning_probe_demoted)
+        canon_test_require_target_property_unset("${_target}" "INTERPROCEDURAL_OPTIMIZATION_${_config}")
+    endforeach()
 endforeach()
 
 # Verify every managed library publishes its generated export header as a public file set.

@@ -155,7 +155,7 @@ function(_canon_apply_compiler_policy TARGET)
     endif()
 endfunction()
 
-# Enables Release IPO on final-link targets when the active C++ toolchain supports it.
+# Enables IPO for optimized configurations on final-link targets when the active C++ toolchain supports it.
 function(_canon_apply_ipo_if_supported TARGET)
     get_target_property(_type "${TARGET}" TYPE)
     if(NOT "${_type}" MATCHES "^(EXECUTABLE|SHARED_LIBRARY|MODULE_LIBRARY)$")
@@ -173,15 +173,15 @@ function(_canon_apply_ipo_if_supported TARGET)
         set_property(GLOBAL PROPERTY _CANON_IPO_SUPPORTED "${_ipo_supported}")
 
         if(NOT _ipo_supported)
-            message(STATUS "Canon: IPO is unavailable; Release builds will continue without it")
+            message(STATUS "Canon: IPO is unavailable; Release and RelWithDebInfo builds will continue without it")
             message(VERBOSE "Canon IPO probe failed:\n${_ipo_output}")
         endif()
     endif()
 
     if(_ipo_supported)
-        set_property(
-            TARGET "${TARGET}"
-            PROPERTY INTERPROCEDURAL_OPTIMIZATION_RELEASE TRUE
+        set_target_properties("${TARGET}" PROPERTIES
+            INTERPROCEDURAL_OPTIMIZATION_RELEASE TRUE
+            INTERPROCEDURAL_OPTIMIZATION_RELWITHDEBINFO TRUE
         )
     endif()
 endfunction()

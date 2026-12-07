@@ -161,7 +161,12 @@ endfunction()
 # Compiled-target and library policy
 #
 
-foreach(_canon_variant IN ITEMS "targets;Debug;" "targets.release;Release;" "targets.warnings;Debug;-DCANON_ENABLE_WARNINGS=ON")
+foreach(_canon_variant IN ITEMS
+    "targets;Debug;"
+    "targets.release;Release;"
+    "targets.rel-with-deb-info;RelWithDebInfo;"
+    "targets.warnings;Debug;-DCANON_ENABLE_WARNINGS=ON"
+)
     list(GET _canon_variant 0 _canon_name)
     list(GET _canon_variant 1 _canon_config)
     list(GET _canon_variant 2 _canon_arguments)
@@ -175,7 +180,7 @@ _canon_add_test(
     FIXTURE ipo
     CONFIG Release
     BUILD
-    EXPECTED_OUTPUT "Canon: IPO is unavailable; Release builds will continue without it"
+    EXPECTED_OUTPUT "Canon: IPO is unavailable; Release and RelWithDebInfo builds will continue without it"
 )
 
 _canon_add_test(

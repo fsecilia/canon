@@ -30,8 +30,6 @@ if(NOT "${_ipo_supported}" STREQUAL "NO")
 endif()
 
 foreach(_target IN ITEMS first nonfinal second)
-    canon_test_require_target_property_unset(
-        "${_target}"
-        INTERPROCEDURAL_OPTIMIZATION_RELEASE
-    )
+    canon_test_require_target_property_unset("${_target}" INTERPROCEDURAL_OPTIMIZATION_RELEASE)
+    canon_test_require_target_property_unset("${_target}" INTERPROCEDURAL_OPTIMIZATION_RELWITHDEBINFO)
 endforeach()
